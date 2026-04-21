@@ -1,0 +1,341 @@
+/* ================================================================
+   BN Tender System — JavaFX Stylesheet
+   Design: Modern teal/mint marketplace, inspired by booking apps
+   ================================================================ */
+
+/* ---- ROOT & GLOBAL ---- */
+.root {
+    -fx-background-color: #F0F4F8;
+    -fx-font-family: "Helvetica Neue", "Arial", sans-serif;
+}
+
+/* ---- APP BAR ---- */
+.app-bar {
+    -fx-background-color: #1A237E;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0, 0, 3);
+}
+
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.app-tagline {
+    -fx-text-fill: rgba(255,255,255,0.55);
+    -fx-font-size: 13px;
+}
+
+/* ---- PANEL HEADERS ---- */
+.panel-header-buyer {
+    -fx-background-color: linear-gradient(to bottom right, #00BFA5, #00897B);
+}
+
+.panel-header-recommend {
+    -fx-background-color: linear-gradient(to bottom right, #1E88E5, #1565C0);
+}
+
+.panel-header-seller {
+    -fx-background-color: linear-gradient(to bottom right, #8E24AA, #6A1B9A);
+}
+
+.panel-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.panel-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.78);
+    -fx-font-size: 12px;
+}
+
+/* ---- SPLIT PANE ---- */
+.split-pane {
+    -fx-background-color: #F0F4F8;
+    -fx-padding: 0;
+}
+
+.split-pane-divider {
+    -fx-background-color: #D0D9E8;
+    -fx-padding: 0 1 0 1;
+}
+
+/* ---- SCROLL PANES (hide horizontal bar) ---- */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #B0BEC5;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .increment-button,
+.scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ---- CHAT BUBBLES ---- */
+.chat-bubble-buyer {
+    -fx-background-color: #00BFA5;
+    -fx-background-radius: 18 18 4 18;
+    -fx-text-fill: white;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+.chat-bubble-system {
+    -fx-background-color: white;
+    -fx-background-radius: 4 18 18 18;
+    -fx-text-fill: #263238;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);
+}
+
+/* ---- INPUT AREA ---- */
+.input-field {
+    -fx-background-color: #F5F7FA;
+    -fx-background-radius: 24;
+    -fx-padding: 10 16 10 16;
+    -fx-font-size: 13px;
+    -fx-border-color: #CFD8DC;
+    -fx-border-radius: 24;
+    -fx-border-width: 1.5;
+    -fx-prompt-text-fill: #90A4AE;
+}
+
+.input-field:focused {
+    -fx-border-color: #00BFA5;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,191,165,0.18), 8, 0, 0, 0);
+}
+
+.send-button {
+    -fx-background-color: #00BFA5;
+    -fx-background-radius: 24;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-effect: dropshadow(gaussian, rgba(0,191,165,0.35), 6, 0, 0, 2);
+}
+
+.send-button:hover {
+    -fx-background-color: #00897B;
+}
+
+/* ---- CART ---- */
+.cart-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263238;
+}
+
+.cart-item-name {
+    -fx-font-size: 12px;
+    -fx-text-fill: #455A64;
+}
+
+.cart-item-price {
+    -fx-font-size: 12px;
+    -fx-text-fill: #00897B;
+    -fx-font-weight: bold;
+}
+
+.remove-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #EF5350;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+}
+
+.remove-btn:hover {
+    -fx-text-fill: #B71C1C;
+}
+
+.total-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00BFA5;
+}
+
+.address-field {
+    -fx-background-color: #F5F7FA;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12px;
+    -fx-border-color: #CFD8DC;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-prompt-text-fill: #90A4AE;
+}
+
+.address-field:focused {
+    -fx-border-color: #00BFA5;
+    -fx-background-color: white;
+}
+
+/* ---- CHECKOUT BUTTON ---- */
+.checkout-btn {
+    -fx-background-color: linear-gradient(to right, #00BFA5, #00897B);
+    -fx-text-fill: white;
+    -fx-background-radius: 24;
+    -fx-padding: 12 24 12 24;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,191,165,0.38), 10, 0, 0, 3);
+}
+
+.checkout-btn:hover {
+    -fx-background-color: linear-gradient(to right, #00897B, #00695C);
+}
+
+/* ---- OFFER CARDS (center panel) ---- */
+.offer-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.09), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.kings-choice-border {
+    -fx-border-color: #FFD600;
+    -fx-border-width: 2.5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+}
+
+.kings-badge {
+    -fx-background-color: #FFD600;
+    -fx-background-radius: 10;
+    -fx-padding: 3 8 3 8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5D4037;
+}
+
+.product-name-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263238;
+    -fx-wrap-text: true;
+}
+
+.price-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00897B;
+}
+
+.seller-name-small {
+    -fx-font-size: 11px;
+    -fx-text-fill: #78909C;
+}
+
+.rating-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #FFA726;
+    -fx-font-weight: bold;
+}
+
+/* ---- ADD TO CART BUTTON ---- */
+.add-cart-btn {
+    -fx-background-color: #00BFA5;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 7 14 7 14;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.add-cart-btn:hover {
+    -fx-background-color: #00897B;
+}
+
+/* ---- SELLER CARDS (right panel) ---- */
+.seller-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 7, 0, 0, 2);
+}
+
+.seller-card-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A237E;
+}
+
+.seller-card-address {
+    -fx-font-size: 11px;
+    -fx-text-fill: #90A4AE;
+    -fx-wrap-text: true;
+}
+
+/* ---- SECTION LABELS ---- */
+.section-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #37474F;
+}
+
+/* ---- KINGS CHOICE BANNER ---- */
+.kings-banner {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F57F17;
+    -fx-background-color: #FFF9C4;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-wrap-text: true;
+}
+
+/* ---- SEPARATOR ---- */
+.separator .line {
+    -fx-border-color: #ECEFF1;
+    -fx-border-width: 1;
+}
+
+/* ---- DIALOG ---- */
+.dialog-pane {
+    -fx-background-color: #F5F7FA;
+}
+
+/* ---- PLACEHOLDER TEXT ---- */
+.placeholder-label {
+    -fx-text-fill: #90A4AE;
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+}
+
+/* ---- BOTTOM BAR ---- */
+.bottom-bar {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, -3);
+}

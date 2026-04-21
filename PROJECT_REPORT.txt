@@ -1,0 +1,88 @@
+================================================================================
+                        PROJECT FINAL REPORT
+        BN Tender System — "Buyer is King" Marketplace Simulation
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+The BN Tender System is a Java-based desktop application utilizing the JavaFX 
+framework. It simulates a unique, reverse-auction ("tender") digital marketplace. 
+Unlike conventional e-commerce platforms where buyers scroll through static 
+catalogs, this system empowers buyers to declare a specific need via a chat-style 
+interface. Independent sellers then actively compete by placing customized bids on 
+an interactive terminal. A mathematical recommendation engine evaluates these bids 
+in real-time to locate the best value-for-money.
+
+2. SYSTEM ARCHITECTURE (MVC)
+--------------------------------------------------------------------------------
+The project relies on a strictly decoupled Model-View-Controller architecture to 
+ensure the codebase remains modular, clean, and maintainable.
+
+- Models (Data layer): Represent pure data entities (e.g., BuyerRequest, Seller, 
+  Offer, Order, ParsedItem).
+- Views (UI layer): Built using JavaFX layouts and stylized with a custom CSS 
+  framework. Separated into distinct panels: BuyerPanel, RecommendedPanel, 
+  SellerTerminalPanel, and PurchaseHistoryDialog.
+- Services (Controller logic): Specialized single-responsibility classes 
+  (e.g., InputParserService, TenderService, RecommendationEngine) that act 
+  as the connective tissue between the raw Models and the graphical Views.
+
+3. OBJECT-ORIENTED PROGRAMMING (OOP) IMPLEMENTATION
+--------------------------------------------------------------------------------
+The engine runs fully on core Java OOP paradigms:
+
+A. Abstraction & Modeling
+Real-world physical boundaries are represented distinctly as Java classes. A 
+'Seller' has independent attributes (Name, Rating, Offers) disconnected from 
+a 'BuyerRequest', ensuring logical domain modeling.
+
+B. Encapsulation
+Internal state management within services is strongly protected. For example, 
+the 'TenderService' holds private collections (Lists) of active bidders. The 
+UI components cannot directly mutate these lists; they must communicate via 
+publicly exposed, secure methods like 'submitOffer()', ensuring safe states.
+
+C. Object Composition
+The application utilizes composition rather than heavy inheritance. An 'Order' 
+class does not inherit properties from a cart; rather, it *contains* a 
+'BuyerRequest' and a 'List<CartItem>'. This design yields highly flexible 
+and reusable data structures.
+
+4. CORE FEATURES & CAPABILITIES
+--------------------------------------------------------------------------------
+A. Chat-Style Natural Language Parser
+Buyers do not push buttons to add items. They type natural queries (e.g., 
+"nasi goreng 2 es teh 1"). The 'InputParserService' tokenizes the string, 
+differentiates alphanumeric characters, and builds a structured 'ParsedItem' 
+mapping seamlessly.
+
+B. Interactive Seller Bidding Terminal
+The Right panel houses 10 specific pre-configured virtual sellers. When a buyer 
+broadcasts a tender request, these 10 seller cards unlock dynamically. The user 
+acting as the seller can input unique, custom product names, assign a rating, 
+and establish a competitive price point, simulating a real live-auction economy.
+
+C. Recommendation Engine & The "King's Choice"
+Every time a new manual bid is submitted, the 'RecommendationEngine' evaluates it. 
+It uses a weighted mathematical formula targeting ratio efficiency:
+    Value Score = (Seller Rating / Offer Price) 
+The highest-scoring combined package globally is automatically placed first in the 
+Central recommended UI, dynamically animated with a golden glowing border to denote 
+the "King's Choice".
+
+D. Persistent Order History Logging
+Purchases do not merely vanish post-checkout. The 'OrderHistoryService' caches 
+finalized 'Order' objects, complete with chronological timestamps, itemized 
+financial receipts, and dynamically configured delivery addresses. This represents 
+the foundation of a functional transactional database.
+
+5. CONCLUSION
+--------------------------------------------------------------------------------
+The BN Tender System successfully functions as both an advanced Object-Oriented 
+educational platform and a highly interactive UI application. By reversing the 
+supply-and-demand mechanism typical of online marketplaces, it proves the 
+technical viability of a fully responsive, buyer-first digital economy powered 
+by algorithm-driven tender systems.
+
+================================================================================
+[END OF REPORT]
